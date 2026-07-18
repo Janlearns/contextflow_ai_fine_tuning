@@ -14,7 +14,6 @@ ContextFlow AI adalah sistem AI assistant yang dirancang untuk memahami berbagai
 - 📊 Dashboard EDA & Model Performance
 - 💾 Integrasi database Supabase (histori chat, feedback, logging)
 - 📄 Multi-format data ingestion (JSON, CSV, PDF, DOCX, TXT)
-- 🐳 Docker containerization
 - 🔄 CI/CD dengan GitHub Actions
 
 ---
@@ -34,7 +33,6 @@ contextflow_ai_fine_tuning/
 │   ├── raw/                      # Dataset mentah (dolly, alpaca, coqa, company)
 │   ├── processed/                # Data setelah preprocessing
 │   └── formatted/                # Data siap training (train/val split)
-├── docker/                       # Dockerfile & docker-compose
 ├── models/                       # Saved fine-tuned models (LoRA adapters)
 ├── notebooks/                    # Jupyter notebooks (EDA, training, evaluation)
 │   ├── eda.ipynb                 # Exploratory Data Analysis
