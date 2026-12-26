@@ -522,3 +522,9 @@ services:
 ## 📄 License
 
 MIT License
+
+## Demo web (GitHub Pages)
+
+Folder `docs/` menjalankan model di browser pengunjung lewat [wllama](https://github.com/ngxson/wllama), tanpa server. Model dasar TinyLlama (Q4_K_M) diunduh dari Hugging Face, lalu digabung dengan `docs/contextflow-lora.gguf`, hasil konversi adapter `checkpoint-5500`. Bobot LoRA-nya dipasang setengah (`lora_alpha` 32, aslinya 64) karena pada bobot penuh model jarang berhenti menjawab: saat training `pad_token` sama dengan `eos_token`.
+
+Aktifkan di **Settings > Pages > Deploy from a branch**, pilih `main` dan folder `/docs`.
