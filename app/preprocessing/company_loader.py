@@ -229,6 +229,7 @@ def _load_image_file(filepath: str) -> list:
     """Ekstrak teks dari gambar menggunakan OCR, lalu generate Q&A pairs."""
     try:
         from PIL import Image
+        # pyrefly: ignore [missing-import]
         import pytesseract
     except ImportError:
         logger.warning("PIL/pytesseract belum terinstall. Jalankan: pip install Pillow pytesseract")

@@ -1,0 +1,67 @@
+{
+  "eval_metrics": {
+    "bleu": 8.2954,
+    "rouge1": 0.241,
+    "rouge2": 0.1257,
+    "rougeL": 0.1724,
+    "rougeLsum": 0.1715,
+    "num_samples": 50
+  },
+  "perplexity": 4.39039861279803,
+  "training_info": {
+    "global_step": 5500,
+    "epoch": 3.584813426755744,
+    "best_metric": 0.8956443667411804,
+    "best_checkpoint": "D:\\bootcamp\\contextflow_ai_fine_tuning\\models\\contextflow-finetuned\\checkpoint-5500",
+    "learning_rate": 2e-05,
+    "max_seq_length": 512,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "target_modules": "q/k/v/o_proj + gate/up/down_proj",
+    "data_balancing": "Max 5000/source, Company x3",
+    "system_prompts": "task-specific (company/chatbot/qa)"
+  },
+  "source_breakdown": {
+    "alpaca": {
+      "bleu": 2.7395,
+      "rouge1": 0.2321,
+      "rouge2": 0.0495,
+      "rougeL": 0.1269,
+      "rougeLsum": 0.1275,
+      "num_samples": 20
+    },
+    "company": {
+      "bleu": 18.4459,
+      "rouge1": 0.3687,
+      "rouge2": 0.3162,
+      "rougeL": 0.3367,
+      "rougeLsum": 0.3345,
+      "num_samples": 20
+    },
+    "coqa": {
+      "bleu": 0.0356,
+      "rouge1": 0.0119,
+      "rouge2": 0.0013,
+      "rougeL": 0.0096,
+      "rougeLsum": 0.0106,
+      "num_samples": 20
+    },
+    "dolly": {
+      "bleu": 1.5015,
+      "rouge1": 0.1541,
+      "rouge2": 0.0308,
+      "rougeL": 0.0889,
+      "rougeLsum": 0.0891,
+      "num_samples": 20
+    },
+    "openassistant": {
+      "bleu": 2.6601,
+      "rouge1": 0.1964,
+      "rouge2": 0.0353,
+      "rougeL": 0.1032,
+      "rougeLsum": 0.1036,
+      "num_samples": 20
+    }
+  },
+  "evaluated_at": "2026-06-06T06:22:11.176393"
+}

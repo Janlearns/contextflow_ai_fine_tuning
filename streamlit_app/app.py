@@ -8,7 +8,10 @@ import os
 # Tambahkan root project ke path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.inference.predictor import ContextFlowPredictor
+try:
+    from app.inference.predictor import ContextFlowPredictor
+except ImportError:  # server tanpa PyTorch
+    from app.inference.gguf_predictor import ContextFlowPredictor
 from app.database.repository import save_prediction, save_feedback, save_message, get_conversation_history
 from app.utils.logger import logger
 
@@ -16,7 +19,7 @@ st.set_page_config(
     page_title="ContextFlow AI",
     page_icon="◆",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 # ─────────────────────── HelloMonday-Inspired CSS ───────────────────────
@@ -291,6 +294,16 @@ with st.sidebar:
     top_p = st.slider("Top-p", 0.5, 1.0, 0.9, 0.05, key="top_p")
 
     st.markdown("---")
+    st.markdown("#### Task Mode")
+    task_type = st.selectbox(
+        "Select task type:",
+        options=["auto", "company", "chatbot", "qa"],
+        index=0,
+        key="task_type",
+        help="Auto: detect automatically. Company: company profile mode. Chatbot: general assistant. QA: reading comprehension.",
+    )
+
+    st.markdown("---")
     st.markdown("#### Context")
     context_input = st.text_area(
         "Paste document context (optional):",
@@ -298,7 +311,7 @@ with st.sidebar:
         placeholder="SOP, kebijakan HR, panduan teknis...",
         key="context_input",
     )
-
+    
     st.markdown("---")
     col_clear, col_history = st.columns(2)
     with col_clear:
@@ -397,6 +410,7 @@ if prompt := st.chat_input("Ask about enterprise knowledge..."):
                     max_new_tokens=max_tokens,
                     temperature=temperature,
                     top_p=top_p,
+                    task_type=task_type,
                 )
             except Exception as e:
                 response = f"Error generating response: {e}"
