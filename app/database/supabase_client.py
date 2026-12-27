@@ -10,7 +10,6 @@ def get_supabase() -> Client:
     """Inisialisasi Supabase client (singleton) dengan service_role key untuk bypass RLS."""
     global _client
     if _client is None:
-        # Gunakan SERVICE_KEY agar bisa insert ke semua tabel (bypass RLS)
         key = config.SUPABASE_SERVICE_KEY or config.SUPABASE_KEY
         if not config.SUPABASE_URL or not key:
             logger.warning("SUPABASE_URL atau SUPABASE_KEY belum diset. Database tidak aktif.")

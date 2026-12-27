@@ -37,6 +37,15 @@ def render_sidebar_settings():
     top_p = st.slider("Top-p", 0.5, 1.0, 0.9, 0.05)
 
     st.markdown("---")
+    st.markdown("#### 🎯 Task Mode")
+    task_type = st.selectbox(
+        "Select task type:",
+        options=["auto", "company", "chatbot", "qa"],
+        index=0,
+        help="Auto: detect from input. Company: company profile. Chatbot: general assistant. QA: context-based answer.",
+    )
+
+    st.markdown("---")
     st.markdown("#### 📄 Document Context")
     context_input = st.text_area(
         "Paste konteks dokumen (opsional):",
@@ -48,5 +57,6 @@ def render_sidebar_settings():
         "max_tokens": max_tokens,
         "temperature": temperature,
         "top_p": top_p,
+        "task_type": task_type,
         "context": context_input,
     }
