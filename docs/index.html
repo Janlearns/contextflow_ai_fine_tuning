@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ContextFlow AI</title>
-    <meta name="description" content="A TinyLlama model fine-tuned with LoRA, running in your browser." />
+    <meta name="description" content="A TinyLlama model fine-tuned with LoRA." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,29 +17,19 @@
       <p>
         TinyLlama 1.1B, fine-tuned with LoRA on company profiles and question answering.
         It is a small model and can make up details, so check its facts.
+        Your questions are sent to a Hugging Face server to be answered.
         <a href="https://github.com/Janlearns/contextflow_ai_fine_tuning" target="_blank" rel="noopener">Source code</a>
       </p>
     </header>
     <main>
-      <section id="start">
-        <p>
-          The model runs inside your browser, so nothing you type leaves this device. The first start downloads about 720 MB,
-          then keeps it for your next visit. A computer on Wi-Fi works best.
-        </p>
-        <button id="load" type="button">Download and start</button>
-        <div id="loading" hidden>
-          <progress max="1" value="0" aria-label="Model download"></progress>
-          <p id="status"></p>
-        </div>
-      </section>
-      <div id="examples" hidden>
+      <div id="examples">
         <button type="button" data-text="Tell me about the company Sinar Kopi in Bandung.&#10;Company: Sinar Kopi&#10;Address: Bandung, Indonesia&#10;Founded: 2015&#10;Employees: 40&#10;Business category: Coffee roasting">Summarize a company</button>
         <button type="button" data-text="When does the library close on Saturday?&#10;The city library is open from 8 in the morning until 8 in the evening on weekdays. On Saturday it closes at 3 in the afternoon, and it stays closed on Sunday.">Answer from a text</button>
         <button type="button" data-text="Give me three ideas for a team lunch.">Give me ideas</button>
       </div>
-      <div id="log" role="log" tabindex="0" aria-label="Conversation" hidden></div>
+      <div id="log" role="log" tabindex="0" aria-label="Conversation"></div>
       <p id="error" role="alert"></p>
-      <form id="form" hidden>
+      <form id="form">
         <textarea rows="3" maxlength="2500" aria-label="Your question" placeholder="Ask in English. Put any text to read below the question."></textarea>
         <button>Send</button>
       </form>

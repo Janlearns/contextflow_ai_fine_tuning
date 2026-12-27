@@ -525,6 +525,19 @@ MIT License
 
 ## Demo web (GitHub Pages)
 
-Folder `docs/` menjalankan model di browser pengunjung lewat [wllama](https://github.com/ngxson/wllama), tanpa server. Model dasar TinyLlama (Q4_K_M) diunduh dari Hugging Face, lalu digabung dengan `docs/contextflow-lora.gguf`, hasil konversi adapter `checkpoint-5500`. Bobot LoRA-nya dipasang setengah (`lora_alpha` 32, aslinya 64) karena pada bobot penuh model jarang berhenti menjawab: saat training `pad_token` sama dengan `eos_token`.
+Halaman di `docs/` mengirim pertanyaan ke server di `space/`, yaitu Gradio Space dengan ZeroGPU di Hugging Face, jadi pengunjung bisa langsung chat tanpa mengunduh model. Server memakai TinyLlama dengan adapter `checkpoint-5500`. Bobot LoRA-nya dipasang setengah (`lora_alpha` 32, aslinya 64) karena pada bobot penuh model jarang berhenti menjawab: saat training `pad_token` sama dengan `eos_token`.
 
-Aktifkan di **Settings > Pages > Deploy from a branch**, pilih `main` dan folder `/docs`.
+Deploy server (akun gratis harus berumur lebih dari 30 hari dan emailnya terverifikasi):
+
+1. Buat Space baru bernama `contextflow-ai` di https://huggingface.co/new-space, pilih SDK **Gradio**, hardware **ZeroGPU**, dan visibilitas **Public**.
+2. Jalankan dari folder repo ini:
+
+```bash
+hf auth login
+hf upload USERNAME/contextflow-ai space . --repo-type space
+hf upload USERNAME/contextflow-ai models/contextflow-finetuned/checkpoint-5500 adapter --repo-type space --include "adapter_*"
+```
+
+3. Ganti `HF_USERNAME` di `docs/contextflow.js` dengan username Hugging Face.
+
+Lalu aktifkan halamannya di **Settings > Pages > Deploy from a branch**, pilih `main` dan folder `/docs`.

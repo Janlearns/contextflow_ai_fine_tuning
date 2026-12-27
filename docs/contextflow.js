@@ -1,61 +1,38 @@
+import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js";
 import { startChat } from "./chat.js";
 import { buildPrompt } from "./prompt.js";
-import { Wllama } from "./wllama/index.js";
 
-const BASE_MODEL =
-  "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf";
-const here = (path) => new URL(path, import.meta.url).href;
-const $ = (id) => document.getElementById(id);
+const SPACE = "Janlearns/contextflow-ai";
 
-async function load() {
-  $("error").textContent = "";
-  $("load").hidden = true;
-  $("loading").hidden = false;
-  const engine = new Wllama({ default: here("wllama/wllama.wasm") });
-  try {
-    await engine.loadModelFromUrl(
-      { url: BASE_MODEL, loraUrls: [here("contextflow-lora.gguf")] },
-      {
-        n_ctx: 2048,
-        progressCallback: ({ loaded, total }) => {
-          const done = total ? loaded / total : 0;
-          $("loading").querySelector("progress").value = done;
-          $("status").textContent = done < 1 ? `Downloading, ${Math.floor(done * 100)}%` : "Starting the model";
-        },
-      },
-    );
-  } catch (cause) {
-    console.error(cause);
-    engine.exit().catch(() => {});
-    $("loading").hidden = true;
-    $("load").hidden = false;
-    $("error").textContent = "The model could not start. Check your connection, or try a computer with more free memory.";
-    return;
-  }
-  $("start").hidden = true;
-  for (const id of ["examples", "log", "form"]) $(id).hidden = false;
-  startChat({
-    label: { waiting: "Writing an answer", failed: "No answer came back. Try again." },
-    ask: async (history, onText) => {
-      let reply = "";
-      await engine.createCompletion({
-        prompt: buildPrompt(history.at(-1).content),
-        max_tokens: 200,
-        temperature: 0,
-        repeat_penalty: 1.1,
-        // Training padded with </s> (token 2), so the model rarely ends an answer unless nudged.
-        logit_bias: { 2: 2 },
-        stop: ["</s>", "<|user|>", "<|system|>"],
-        stream: true,
-        onData: (chunk) => {
-          reply += chunk.choices[0]?.text ?? "";
-          if (reply.trim()) onText(reply.trimStart());
-        },
-      });
-      return reply.trim();
-    },
+let connection;
+/** Connecting also wakes the Space if it is asleep. A failed attempt is dropped so the next question retries. */
+function connect() {
+  connection ??= Client.connect(SPACE, { events: ["data", "status"] }).catch((cause) => {
+    connection = undefined;
+    throw cause;
   });
-  $("form").querySelector("textarea").focus();
+  return connection;
 }
 
-$("load").addEventListener("click", load);
+startChat({
+  label: {
+    waiting: "Writing an answer. The first one can take a minute while the server wakes up.",
+    failed: "No answer came back. The free server may be busy or out of quota, so try again later.",
+  },
+  ask: async (history, onText) => {
+    const server = await connect();
+    let reply = "";
+    for await (const event of server.submit("/chat", { prompt: buildPrompt(history.at(-1).content) })) {
+      if (event.type === "data") {
+        reply = event.data[0] ?? "";
+        if (reply) onText(reply);
+      } else if (event.type === "status" && event.stage === "error") {
+        throw new Error(event.message ?? "The server failed");
+      } else if (event.type === "status" && event.stage === "complete") {
+        break;
+      }
+    }
+    return reply;
+  },
+});
+connect().catch(console.error);
